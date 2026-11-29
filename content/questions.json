@@ -1597,5 +1597,18 @@
   "tistory": "",
   "indexed": false,
   "blogCase": false
+ },
+ {
+  "id": "q124",
+  "service": "ipad-battery",
+  "question": "아이패드 배터리가 빨리 닳아요. 배터리 성능이 양호한데도 교체해야 하나요?",
+  "intent": "진단",
+  "priority": "high",
+  "status": "todo",
+  "post": "",
+  "naver": "",
+  "tistory": "",
+  "indexed": false,
+  "blogCase": false
  }
 ]
