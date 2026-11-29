@@ -1610,5 +1610,18 @@
   "tistory": "",
   "indexed": false,
   "blogCase": false
+ },
+ {
+  "id": "q125",
+  "service": "iphone-screen",
+  "question": "아이폰 화면이 안 켜지고 터치도 안 돼요. 물에 빠뜨린 적 없는데 침수일 수 있나요?",
+  "intent": "진단",
+  "priority": "high",
+  "status": "draft",
+  "post": "",
+  "naver": "",
+  "tistory": "",
+  "indexed": false,
+  "blogCase": false
  }
 ]
