@@ -1623,5 +1623,18 @@
   "tistory": "",
   "indexed": false,
   "blogCase": false
+ },
+ {
+  "id": "q126",
+  "service": "iphone-battery",
+  "question": "아이폰 배터리가 팽창해서 액정이 벌어지고 켜지지 않아요. 배터리만 교체하면 되나요?",
+  "intent": "수리방법",
+  "priority": "high",
+  "status": "draft",
+  "post": "",
+  "naver": "",
+  "tistory": "",
+  "indexed": false,
+  "blogCase": false
  }
 ]
