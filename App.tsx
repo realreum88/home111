@@ -1213,6 +1213,45 @@ const REGIONS: Region[] = [
     hot: { 부산: [], 대구: [], 대전: [], 광주: [], 울산: [], 전남: ['완도'], 경남: ['사천'] },
   },
 ];
+// 지역 글(frontmatter area)이 어느 시·구 칩에 해당하는지. 새 지역 글을 올리면 여기에 추가 (없으면 이름으로 추정)
+const AREA_SPOT: Record<string, [string, string]> = {
+  gangwon: ['gangwon', '양양군'],
+  gwangju: ['nation', '광주'],
+  pangyo: ['gyeonggi', '성남시'],
+  seongnam: ['gyeonggi', '성남시'],
+  bangbae: ['seoul', '서초구'],
+};
+function spotOf(p: Column): [string, string] | null {
+  if (!p.area) return null;
+  if (AREA_SPOT[p.area]) return AREA_SPOT[p.area];
+  for (const r of REGIONS)
+    for (const chip of r.list) if (chip.replace(/[시군구]$/, '') === p.areaName || r.hot?.[chip]?.some((h) => h.replace(/동$/, '') === p.areaName.replace(/동$/, ''))) return [r.key, chip];
+  return null;
+}
+const spotId = (region: string, chip: string) => `case-${region}-${chip}`;
+const spotCases = (region: string, chip: string) => COLUMNS.filter((p) => { const s = spotOf(p); return !!s && s[0] === region && s[1] === chip; });
+
+function AreaCases() {
+  const groups = REGIONS.map((r) => ({ r, chips: r.list.map((chip) => ({ chip, posts: spotCases(r.key, chip) })).filter((x) => x.posts.length) })).filter((g) => g.chips.length);
+  if (!groups.length) return null;
+  const total = groups.reduce((n, g) => n + g.chips.reduce((m, c) => m + c.posts.length, 0), 0);
+  return (
+    <section className="full area-cases" id="area-cases">
+      <SectionTitle badge="DELIVERY CASES" title="지역별 택배·퀵 수리 사례" />
+      <p className="muted">멀리서 택배·퀵으로 맡겨주신 실제 수리 기록 {total}건을 지역별로 모았어요. 모두 상도동 매장에서 대표가 직접 고쳤어요.</p>
+      {groups.map(({ r, chips }) =>
+        chips.map(({ chip, posts }) => (
+          <div key={r.key + chip} id={spotId(r.key, chip)} className="area-case-group">
+            <h3 className="area-case-title">
+              <MapPin size={20} /> {r.name} {chip} <small>사례 {posts.length}건 · {r.how}</small>
+            </h3>
+            <PostCards posts={posts} showService />
+          </div>
+        )),
+      )}
+    </section>
+  );
+}
 const REGION_TEXT = REGIONS.map((r) => `${r.name}(${r.list.join('/')})`).join(', ');
 
 function Regions({ name }: { name: string }) {
@@ -1222,7 +1261,7 @@ function Regions({ name }: { name: string }) {
       <h3 className="regions-title">
         <MapPin size={22} /> {name}, 지역별 접수 안내
       </h3>
-      <p className="regions-lead">지역을 누르면 시·구가 펼쳐져요. 주황색은 실제로 많이 찾아주시는 곳이에요.</p>
+      <p className="regions-lead">지역을 누르면 시·구가 펼쳐져요. 주황색은 실제로 많이 찾아주시는 곳이고, ‘수리 사례’가 붙은 곳을 누르면 그 지역 택배·퀵 수리 후기로 이어져요.</p>
       <div className="region-cards">
         {REGIONS.map((r) => (
           <div key={r.key} className={'panel region-card' + (open === r.key ? ' on' : '')}>
@@ -1244,10 +1283,20 @@ function Regions({ name }: { name: string }) {
           <div className="region-chips">
             {cur.list.map((g) => {
               const hot = cur.hot?.[g];
+              const cases = spotCases(cur.key, g).length;
+              const sub = hot && hot.length > 0 && hot.join('') !== g.replace(/[시군구]$/, '') && <small>{hot.join(' · ')}</small>;
+              if (cases)
+                return (
+                  <Link key={g} to={`/delivery#${spotId(cur.key, g)}`} className="region-chip hot has-case">
+                    {g}
+                    {sub}
+                    <i className="case-badge">수리 사례 {cases}건 →</i>
+                  </Link>
+                );
               return (
                 <span key={g} className={'region-chip' + (hot ? ' hot' : '')}>
                   {g}
-                  {hot && hot.length > 0 && hot.join('') !== g.replace(/[시군구]$/, '') && <small>{hot.join(' · ')}</small>}
+                  {sub}
                 </span>
               );
             })}
@@ -1256,6 +1305,11 @@ function Regions({ name }: { name: string }) {
       ))}
       <p className="region-note">
         <Clock size={16} /> 지역별 지점이 아니에요. 상도동 매장 한 곳에서 대표가 직접 수리하고, 먼 곳은 택배(편도 택배비)·퀵(손님 부담)으로 맡기실 수 있어요.
+      </p>
+      <p className="region-more">
+        <Link className="button" to="/delivery#area-cases">
+          <MapPin size={18} /> 지역별 택배·퀵 수리 사례 모아보기
+        </Link>
       </p>
     </div>
   );
@@ -1995,6 +2049,11 @@ function Cases() {
               </div>
             </div>
           ))}
+          <p className="region-more">
+            <Link className="button" to="/delivery#area-cases">
+              <MapPin size={18} /> 지역별 택배·퀵 수리 사례 보기
+            </Link>
+          </p>
         </section>
 
         {sel
@@ -2034,6 +2093,12 @@ function Reviews() {
 }
 
 function Delivery() {
+  const loc = useLocation();
+  useEffect(() => {
+    if (!loc.hash) return;
+    const t = setTimeout(() => document.getElementById(decodeURIComponent(loc.hash.slice(1)))?.scrollIntoView({ block: 'start' }), 80);
+    return () => clearTimeout(t);
+  }, [loc.hash]);
   const steps: [string, string][] = [
     ['먼저 연락 주세요', '전화나 네이버 톡톡으로 기기 모델과 증상을 알려주세요.'],
     ['안내받은 대로 보내주세요', '포장 방법과 접수 방법을 알려드려요. 안내에 맞춰 택배나 퀵으로 보내주세요.'],
@@ -2054,6 +2119,7 @@ function Delivery() {
             </div>
           ))}
         </div>
+        <AreaCases />
         <div className="panel tip-box">
           <h3>🎁 이렇게 포장해주세요</h3>
           <ul>
