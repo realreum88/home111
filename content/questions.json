@@ -1006,7 +1006,7 @@
   "question": "아이패드 배터리 교체 후 성능은 어떻게 확인하나요?",
   "intent": "사후",
   "priority": "B",
-  "status": "todo",
+  "status": "draft",
   "post": "",
   "naver": "",
   "tistory": "",
