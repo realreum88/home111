@@ -169,7 +169,7 @@ function render(path, page) {
       ...(art.images?.length ? { image: art.images.map((x) => (x.startsWith('http') ? x : seo.site + x)) } : {}),
       mainEntityOfPage: canonical,
       url: canonical,
-      author: { '@type': 'Person', name: '세이프픽스 대표', jobTitle: '대표', description: '애플 기기 수리 경력 10년, 외주 없이 직접 수리', worksFor: { '@id': seo.site + '/#business' } },
+      author: { '@type': 'Person', name: '세이프픽스 대표', jobTitle: '대표', description: '수리 경험이 풍부한 엔지니어, 외주 없이 직접 수리', worksFor: { '@id': seo.site + '/#business' } },
       publisher: { '@id': seo.site + '/#business' },
       about: art.device ? { '@type': 'Thing', name: { iphone: '아이폰 수리', ipad: '아이패드 수리', macbook: '맥북 수리', watch: '애플워치 수리' }[art.device] } : undefined,
     });
@@ -227,7 +227,7 @@ console.log('prerendered', Object.keys(seo.pages).length, 'pages');
     lines.push(`### ${devName[d]} 수리 — ${u('/services/' + d)}`);
     for (const s of SERVICES.filter((x) => x.device === d)) lines.push(`- [${s.name}](${u('/services/' + s.id)}): ${s.short} · 무상 보증 ${s.warranty || '3개월'}`);
   }
-  lines.push('', '## 수리 원칙', '- 외주 없이 대표가 상담부터 수리·출고 점검까지 직접 한다(수리 경력 10년).', '- 과잉진단 없이 꼭 필요한 수리만 안내한다. 점검 후 비용과 소요 시간을 먼저 안내하고, 동의한 경우에만 수리한다.', '- 리퍼(기기 교체) 대신 원래 기기를 다시 고친다.', '- 무상 보증: 아이패드 액정 1개월, 그 밖의 수리 3개월(고객 과실 제외).');
+  lines.push('', '## 수리 원칙', '- 수리 경험이 풍부한 엔지니어인 대표가 상담부터 수리·출고 점검까지 외주 없이 직접 한다.', '- 과잉진단 없이 꼭 필요한 수리만 안내한다. 점검 후 비용과 소요 시간을 먼저 안내하고, 동의한 경우에만 수리한다.', '- 리퍼(기기 교체) 대신 원래 기기를 다시 고친다.', '- 무상 보증: 아이패드 액정 1개월, 그 밖의 수리 3개월(고객 과실 제외).');
   const ipadSteps = collected['/services/ipad-screen']?.steps || [];
   if (ipadSteps.length) lines.push('', '## 아이패드 수리 진행 과정', ...ipadSteps.map(([n, d], i) => `${i + 1}. ${n} — ${d}`));
   lines.push('', '## 접수 방법과 지역', '- 매장 방문: 중앙대·숭실대 도보 약 10분, 무료 주차.', '- 전국 택배: 택배비 편도 부담, 수리 후 우체국 택배로 보통 1~2일.', '- 퀵 접수: 퀵 비용은 손님 부담.', '- ' + REGION_LINE);

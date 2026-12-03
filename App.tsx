@@ -1600,7 +1600,7 @@ function PostPage({ path }: { path?: string }) {
           <p className="article-lead">{post.description}</p>
           <p className="article-meta">
             <time dateTime={post.date}>{dot(post.date)}</time>
-            {post.updated !== post.date && <> · 수정 {dot(post.updated)}</>} · 글 세이프픽스 대표 (수리 경력 10년)
+            {post.updated !== post.date && <> · 수정 {dot(post.updated)}</>} · 글 세이프픽스 대표
           </p>
         </header>
         <div className="article-body" dangerouslySetInnerHTML={{ __html: post.html }} />
@@ -1854,7 +1854,7 @@ function About() {
           <SectionTitle badge="PRINCIPLE" title="세이프픽스가 일하는 방식" />
           <div className="promise-grid">
             {[
-              ['대표 직접 수리', '아이폰·아이패드·맥북·애플워치를 외주 없이 대표가 직접 수리해요. 수리 경력 10년.'],
+              ['대표 직접 수리', '수리 경험이 풍부한 엔지니어인 대표가 아이폰·아이패드·맥북·애플워치를 외주 없이 직접 수리해요.'],
               ['과잉진단 없이', '꼭 필요한 수리만 안내해요. 필요 없는 수리는 권하지 않아요.'],
               ['리퍼 대신 원래대로', '기기를 통째로 바꾸는 대신 원래 기기를 다시 고쳐 쓸 수 있게 수리해요.'],
               ['동의한 수리만', '점검 후 비용과 시간을 먼저 안내하고, 동의하신 경우에만 수리해요.'],
