@@ -1092,3 +1092,8 @@ input, textarea, select { max-width: 100%; min-width: 0; }
 @media (max-width: 360px) { .quickbar .quick b { font-size: 16px; } .quickbar .quick { padding-left: 12px; padding-right: 12px; } }
 .hero-copy p { max-width: 30em; word-break: keep-all; }
 @media (max-width: 760px) { .hero .sp1, .hero .sp2 { display: none; } }
+
+/* 후기 전용 페이지 */
+.rv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+.rv-grid .rv-card { flex: none; text-decoration: none; }
+.reviews-note { margin-top: 18px; text-align: center; }

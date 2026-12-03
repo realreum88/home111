@@ -2085,11 +2085,59 @@ function Cases() {
 }
 
 function Reviews() {
-  useEffect(() => {
-    const t = setTimeout(() => document.getElementById('reviews')?.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' }), 60);
-    return () => clearTimeout(t);
-  }, []);
-  return <Home />;
+  const pool = reviewPool();
+  const devices = Object.entries(DEVICE_LABEL).filter(([d]) => pool.some((c) => c.device === d));
+  const etc = pool.filter((c) => !c.device || !DEVICE_LABEL[c.device as keyof typeof DEVICE_LABEL]);
+  return (
+    <>
+      <PageHead badge="REVIEWS" title={<>직접 맡겨보신 <em>손님들의 후기</em></>} lead="저희가 쓴 글이 아니라, 실제로 수리를 맡기신 손님들이 남긴 후기예요." kind="phone" pose="hold" />
+      <div className="shell inner-page" id="reviews">
+        <section className="full">
+          <div className="review-scores big">
+            <ExtLink href={STORE.naverReview} className="panel score-card">
+              <NaverBadge />
+              <b>{STORE.reviews.naver.score}</b>
+              <span>네이버 리뷰 {STORE.reviews.naver.count}개</span>
+            </ExtLink>
+            <ExtLink href={STORE.daangn} className="panel score-card">
+              <DaangnBadge />
+              <b>{STORE.reviews.daangn.score}</b>
+              <span>당근 이웃 후기 {STORE.reviews.daangn.count}개</span>
+            </ExtLink>
+          </div>
+          <p className="muted reviews-note">아래 후기는 네이버 플레이스·당근·카카오에 남겨주신 후기와 수리 사례 글에 함께 실은 후기를 기기별로 모은 거예요. 후기를 누르면 그 수리 안내나 실제 수리 사례로 이어져요.</p>
+        </section>
+        {devices.map(([d, n]) => (
+          <section className="full" key={d}>
+            <SectionTitle badge="REVIEW" title={`${n} 수리 후기`} to={'/services/' + d} label={`${n} 수리 안내`} />
+            <div className="rv-grid">
+              {pool.filter((c) => c.device === d).map((c) => (
+                <ReviewCard key={c.key} c={c} />
+              ))}
+            </div>
+          </section>
+        ))}
+        {etc.length > 0 && (
+          <section className="full">
+            <SectionTitle badge="REVIEW" title="그 밖의 수리 후기" />
+            <div className="rv-grid">
+              {etc.map((c) => (
+                <ReviewCard key={c.key} c={c} />
+              ))}
+            </div>
+          </section>
+        )}
+        <div className="delivery-actions bridge-more">
+          <ExtLink className="button" href={STORE.naverReview}>
+            네이버 리뷰 전체 보기 <ExternalLink size={18} />
+          </ExtLink>
+          <Link className="button" to="/cases">
+            실제 수리 사례 보기
+          </Link>
+        </div>
+      </div>
+    </>
+  );
 }
 
 function Delivery() {
