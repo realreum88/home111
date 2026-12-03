@@ -1636,5 +1636,18 @@
   "tistory": "",
   "indexed": false,
   "blogCase": false
+ },
+ {
+  "id": "q127",
+  "service": "ipad-power-button",
+  "question": "아이패드 프로 M4 전원 버튼이 눌려 들어갔어요. M4도 수리되나요?",
+  "intent": "수리가능여부",
+  "priority": "high",
+  "status": "draft",
+  "post": "",
+  "naver": "",
+  "tistory": "",
+  "indexed": false,
+  "blogCase": false
  }
 ]
