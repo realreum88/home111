@@ -286,7 +286,7 @@
       "description": "세이프픽스 아이폰 아이패드수리 상도점의 네이버 리뷰와 당근 이웃 후기를 확인하세요.",
       "h1": "세이프픽스 수리 후기",
       "body": [],
-      "canonical": "/",
+      "canonical": "/reviews",
       "sitemap": false,
       "crumb": "수리후기"
     },
