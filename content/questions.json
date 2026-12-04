@@ -915,7 +915,7 @@
   "question": "아이패드가 휘었어요. 펼 수 있나요?",
   "intent": "가능여부",
   "priority": "A",
-  "status": "todo",
+  "status": "draft",
   "post": "",
   "naver": "",
   "tistory": "",
