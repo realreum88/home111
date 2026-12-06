@@ -1649,5 +1649,18 @@
   "tistory": "",
   "indexed": false,
   "blogCase": false
+ },
+ {
+  "id": "q128",
+  "service": "ipad-charging-port",
+  "question": "아이패드 충전단자가 시커멓게 부식됐어요. 단자만 교체하면 바로 해결되나요?",
+  "intent": "수리방법",
+  "priority": "high",
+  "status": "draft",
+  "post": "",
+  "naver": "",
+  "tistory": "",
+  "indexed": false,
+  "blogCase": false
  }
 ]
