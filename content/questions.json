@@ -1019,7 +1019,7 @@
   "question": "아이패드 전원이 안 켜질 때 먼저 해볼 것은?",
   "intent": "자가진단",
   "priority": "A",
-  "status": "todo",
+  "status": "draft",
   "post": "",
   "naver": "",
   "tistory": "",
