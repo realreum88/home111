@@ -57,7 +57,7 @@ for (const s of SERVICES) {
 }
 for (const post of blog) {
   seo.pages[post.path] = {
-    title: post.title + ' | 세이프픽스',
+    title: post.seoTitle || post.title + ' | 세이프픽스',
     description: post.description,
     h1: post.title,
     body: [],

@@ -1,7 +1,7 @@
 // content/blog/*.md → blog.generated.json
 // 홈페이지 수리 사례 글을 빌드 전에 읽어 화면(React)과 정적 HTML(prerender)이 함께 씁니다.
 // 주소 구조: /services/<서비스>/<지역>/<글주소>   예) /services/ipad-screen/sangdo/상도동아이패드액정수리
-// 글 맨 위 --- 사이에 title, description, date, service, area, areaName, slug, draft 를 적습니다.
+// 글 맨 위 --- 사이에 title, seoTitle(선택), description, date, service, area, areaName, slug, draft 를 적습니다.
 // service 는 services.json 의 id 중 하나예요.
 // "## 자주 묻는 질문" 아래 "### 질문" + 답변 문단은 FAQ 구조화 데이터로도 들어갑니다.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
@@ -119,6 +119,7 @@ function parse(file) {
   return {
     slug: meta.slug,
     title: meta.title,
+    seoTitle: meta.seoTitle || '',
     description: meta.description,
     date: meta.date,
     updated: meta.updated || meta.date,

@@ -2346,7 +2346,7 @@ export function Shell() {
     const area = seg.length === 4 && seg[1] === 'services' ? areaMeta(seg[2], seg[3]) : null;
     const svc = seg.length === 3 && seg[1] === 'services' ? svcById(seg[2]) : undefined;
     const page: { title: string; description: string; canonical?: string } = col
-      ? { title: col.title + ' | 세이프픽스', description: col.description }
+      ? { title: (col as { seoTitle?: string }).seoTitle || col.title + ' | 세이프픽스', description: col.description }
       : area || (svc ? { title: svcTitle(svc), description: svcDesc(svc) } : pages[key] || pages['/']);
     document.title = page.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
