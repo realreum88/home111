@@ -1221,6 +1221,7 @@ const AREA_SPOT: Record<string, [string, string]> = {
   seongnam: ['gyeonggi', '성남시'],
   bangbae: ['seoul', '서초구'],
   jeonju: ['nation', '전북'],
+  suwon: ['gyeonggi', '수원시'],
 };
 function spotOf(p: Column): [string, string] | null {
   if (!p.area) return null;

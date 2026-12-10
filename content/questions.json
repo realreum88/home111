@@ -1662,5 +1662,18 @@
   "tistory": "",
   "indexed": false,
   "blogCase": false
+ },
+ {
+  "id": "q129",
+  "service": "ipad-water",
+  "question": "아이패드 화면에 물얼룩이 생기고 충전이 안 돼요. 고칠 수 있나요?",
+  "intent": "수리방법",
+  "priority": "high",
+  "status": "published",
+  "post": "/services/ipad-water/suwon/수원-아이패드-침수-화면-얼룩-액정-교체-에어5-충전안됨-택배수리-후기",
+  "naver": "",
+  "tistory": "",
+  "indexed": false,
+  "blogCase": false
  }
 ]
