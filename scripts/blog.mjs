@@ -22,7 +22,10 @@ function inline(t) {
 }
 const plain = (t) => t.replace(/\*\*(.+?)\*\*/g, '$1').replace(/`(.+?)`/g, '$1').replace(/\[(.+?)\]\([^)]*\)/g, '$1');
 
-function markdown(src) {
+function markdown(src, repair = false) {
+  const groups = [];
+  if (repair) src = src.replace(/^:::[a-z-]*$/gm, '\n$&\n');
+
   const lines = src.split('\n');
   const out = [];
   const faq = [];
@@ -34,6 +37,18 @@ function markdown(src) {
   while (i < lines.length) {
     const l = lines[i];
     if (!l.trim()) { i++; continue; }
+    if (repair && l.startsWith(':::')) {
+      const name = l.slice(3);
+      if (!name && groups.length) {
+        groups.pop();
+        out.push('</div>');
+      } else if (/^(summary|info|documents|photos|side|copy|battery|pair|note|timing|warranty|store)$/.test(name)) {
+        groups.push(name);
+        out.push('<div class="sf-' + name + '">');
+      } else throw Error('사진 배치 구역 확인: ' + l);
+      i++;
+      continue;
+    }
     let m;
     if ((m = l.match(/^(#{2,3})\s+(.*)$/))) {
       const lv = m[1].length;
@@ -92,6 +107,7 @@ function markdown(src) {
     out.push(`<p>${inline(text)}</p>`);
     if (q) q.a.push(plain(text));
   }
+  if (groups.length) throw Error('닫지 않은 사진 배치 구역: ' + groups.join(', '));
   return { html: out.join('\n'), faq: faq.filter((f) => f.a.length).map((f) => [f.q, f.a.join(' ')]), toc, images };
 }
 
@@ -111,7 +127,7 @@ function parse(file) {
   if (meta.area && !meta.areaName) throw new Error(`${file}: area 를 쓰면 areaName 도 써주세요`);
   if (meta.area && !/^[a-z0-9-]+$/.test(meta.area)) throw new Error(`${file}: area 는 영문 소문자·숫자·- 만 써주세요 (예: sangdo)`);
   if (!/^[가-힣a-z0-9-]+$/.test(meta.slug)) throw new Error(`${file}: slug 는 한글·영문 소문자·숫자·- 만, 띄어쓰기 없이 써주세요`);
-  const { html, faq, toc, images } = markdown(m[2]);
+  const { html, faq, toc, images } = markdown(m[2], meta.layout === 'repair');
   // 글 안의 손님 리뷰 인용(> "…" — 네이버 플레이스 리뷰)과 리뷰 캡처(-review.webp)를 뽑아 후기 파노라마에 써요
   const quote = m[2].match(/^>\s*"(.+?)"\s*[—-]\s*(.+)$/m);
   const shot = images.find((x) => /-review\.(webp|jpg|png)$/.test(x));
