@@ -1175,12 +1175,10 @@ input, textarea, select { max-width: 100%; min-width: 0; }
 .article:has(.sf-summary) .article-body :is(.sf-documents,.sf-photos){
  display:grid;grid-template-columns:minmax(0,1fr);gap:25px;margin:22px 0 34px
 }
+/* 사진은 자르지 않는다. 가로·세로 사진 모두 원본 비율 그대로 전체를 보여준다. */
 .article:has(.sf-summary) :is(.sf-documents,.sf-photos) figure img{
- aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;width:100%;height:auto
+ aspect-ratio:auto;object-fit:contain;width:auto;max-width:100%;height:auto;max-height:min(88vh,920px);margin-inline:auto
 }
-.article:has(.sf-summary) .sf-documents figure img{aspect-ratio:5/4;object-position:25% 50%}
-.article:has(.sf-summary) .sf-photos figure:first-child:not(:only-child) img{object-position:95% 50%}
-.article:has(.sf-summary) .sf-photos figure:only-child img{object-position:50% top}
 .article:has(.sf-summary) .article-body p{text-wrap:pretty}
 .article:has(.sf-summary) .article-body :is(.sf-documents,.sf-photos) figcaption{
  line-height:1.6;margin-top:10px;letter-spacing:-.01em
